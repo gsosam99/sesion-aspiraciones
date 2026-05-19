@@ -16,20 +16,25 @@ export default function LoginForm() {
     setError(null);
     setLoading(true);
 
-    const supabase = createSupabaseBrowserClient();
-    const { error: authError } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { error: authError } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
 
-    if (authError) {
-      setError("Credenciales incorrectas. Verifica tu email y contraseña.");
+      if (authError) {
+        setError("Credenciales incorrectas. Verifica tu email y contraseña.");
+        return;
+      }
+
+      router.push("/admin");
+      router.refresh();
+    } catch {
+      setError("No se pudo conectar con el servidor. Verifica tu conexión e intenta de nuevo.");
+    } finally {
       setLoading(false);
-      return;
     }
-
-    router.push("/admin");
-    router.refresh();
   }
 
   return (

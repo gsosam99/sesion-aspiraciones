@@ -55,11 +55,16 @@ export default function DimensionChart({ dimension, average, count }: Props) {
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 flex flex-col gap-3">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-slate-800 uppercase tracking-wide">
-          {dimension.id}. {dimension.title}
-        </h3>
-        <span className="text-xs text-slate-400 tabular-nums">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold uppercase tracking-wide text-orange-500 mb-0.5">
+            Comparativa
+          </p>
+          <h3 className="text-sm font-semibold text-slate-800 leading-snug">
+            {dimension.id}. {dimension.title}
+          </h3>
+        </div>
+        <span className="text-xs text-slate-400 tabular-nums shrink-0 mt-1">
           {count > 0 ? `${count} voto${count !== 1 ? "s" : ""}` : "Sin votos aún"}
         </span>
       </div>
@@ -134,7 +139,7 @@ export default function DimensionChart({ dimension, average, count }: Props) {
           );
         })}
 
-        {/* Baseline triangle (orange) — above the track */}
+        {/* Hoy triangle (orange) — above the track */}
         <Triangle x={bx} y={TRACK_Y} />
 
         {/* Average diamond (red) — on the track */}
@@ -183,7 +188,7 @@ export default function DimensionChart({ dimension, average, count }: Props) {
           <svg width="14" height="12" viewBox="0 0 14 12">
             <polygon points="7,11 0,0 14,0" fill="#f97316" />
           </svg>
-          Línea base ({dimension.baseline})
+          Hoy ({dimension.baseline})
         </span>
         {ax !== null && (
           <span className="flex items-center gap-1.5 text-xs text-slate-500">

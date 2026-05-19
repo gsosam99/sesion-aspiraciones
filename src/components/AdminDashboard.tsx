@@ -3,8 +3,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import DimensionChart from "@/components/DimensionChart";
+import DistributionChart from "@/components/DistributionChart";
 import { DIMENSIONS } from "@/data/dimensions";
-import type { Vote, DimensionAverages } from "@/types";
+import type { Vote, DimensionAverages, VoteValues } from "@/types";
+
+type DimKey = keyof VoteValues;
+
+const DIM_KEYS: DimKey[] = ["d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8"];
 
 function computeAverages(votes: Vote[]): DimensionAverages {
   if (votes.length === 0) {
@@ -35,6 +40,15 @@ function computeAverages(votes: Vote[]): DimensionAverages {
     d8: sum.d8 / n,
     count: n,
   };
+}
+
+function computeDistribution(votes: Vote[], key: DimKey): number[] {
+  const dist = Array.from({ length: 9 }, () => 0);
+  for (const vote of votes) {
+    const val = vote[key];
+    if (val >= 1 && val <= 9) dist[val - 1]++;
+  }
+  return dist;
 }
 
 export default function AdminDashboard() {
@@ -75,6 +89,11 @@ export default function AdminDashboard() {
 
   const averages = useMemo(() => computeAverages(votes), [votes]);
 
+  const distributions = useMemo(
+    () => DIM_KEYS.map((key) => computeDistribution(votes, key)),
+    [votes]
+  );
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -85,8 +104,6 @@ export default function AdminDashboard() {
       </div>
     );
   }
-
-  const dimKeys = ["d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8"] as const;
 
   return (
     <div className="space-y-6">
@@ -108,7 +125,7 @@ export default function AdminDashboard() {
             <svg width="10" height="9" viewBox="0 0 10 9">
               <polygon points="5,8.5 0,0 10,0" fill="#f97316" />
             </svg>
-            Línea base
+            Hoy
           </span>
           <span className="flex items-center gap-1.5">
             <svg width="10" height="10" viewBox="0 0 10 10">
@@ -119,18 +136,23 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* Charts grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {/* One row per dimension: comparison chart + distribution chart */}
+      <div className="space-y-4">
         {DIMENSIONS.map((dim, idx) => {
-          const key = dimKeys[idx];
+          const key = DIM_KEYS[idx];
           const avg = averages.count > 0 ? averages[key] : null;
           return (
-            <DimensionChart
-              key={dim.id}
-              dimension={dim}
-              average={avg}
-              count={averages.count}
-            />
+            <div key={dim.id} className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <DimensionChart
+                dimension={dim}
+                average={avg}
+                count={averages.count}
+              />
+              <DistributionChart
+                dimension={dim}
+                distribution={distributions[idx]}
+              />
+            </div>
           );
         })}
       </div>

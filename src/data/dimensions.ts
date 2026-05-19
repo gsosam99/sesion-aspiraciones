@@ -1,92 +1,91 @@
 import type { Dimension } from "@/types";
 
 // ══════════════════════════════════════════════════════════════
-// LÍNEA BASE — Triángulo Naranja
-// Cambia estos 8 números (del 1 al 9) con los valores actuales
-// de tu empresa antes de la sesión.
+// HOY — Triángulo Naranja
+// Promedio de la sesión actual (actualizar antes de cada sesión)
 // ══════════════════════════════════════════════════════════════
 export const BASELINE_VALUES: [number, number, number, number, number, number, number, number] = [
-  3, // Dimensión 1: ADN Estratégico
-  5, // Dimensión 2: Dónde jugamos
-  4, // Dimensión 3: Ritmo competitivo
-  6, // Dimensión 4: Freno a competidores
-  2, // Dimensión 5: Gestión del portafolio
-  7, // Dimensión 6: Oferta de valor
-  5, // Dimensión 7: Forma de operar
-  4, // Dimensión 8: Excelencia
+  7.27, // Dimensión 1: ADN Estratégico
+  3.13, // Dimensión 2: Dónde jugamos
+  7,    // Dimensión 3: Ritmo competitivo
+  2.8,  // Dimensión 4: Frenamos competidores
+  5.33, // Dimensión 5: Gestión del portafolio
+  3.67, // Dimensión 6: Oferta de valor
+  2.33, // Dimensión 7: Forma de operar
+  3.47, // Dimensión 8: Cultura de excelencia
 ];
 
 export const DIMENSIONS: Dimension[] = [
   {
     id: 1,
-    title: "ADN Estratégico",
+    title: "¿A qué se aproxima más nuestro ADN Estratégico?",
     labelLeft:
-      "Dictamos las reglas del mercado. Primeros en categorías que aún no existen.",
+      'Invertimos en categorías que aún no existen, asumiendo el riesgo del error, pero asegurando el "first-mover advantage". Dictamos las reglas del mercado.',
     labelRight:
-      "Optimizamos lo ya validado. Entramos con escala y menor costo.",
+      "Observamos qué funciona en un mercado maduro y luego entramos con una ejecución superior, a mayor escala y menor costo. Optimizamos lo ya validado.",
     baseline: BASELINE_VALUES[0],
   },
   {
     id: 2,
-    title: "¿Dónde jugamos?",
+    title: "¿Cómo definimos dónde jugamos?",
     labelLeft:
-      "Solo en alimentos y bebidas, con nuestro know-how y capacidades de ejecución.",
+      "Nos enfocamos en explorar oportunidades de negocio sólo en sector de alimentos y bebidas en función a nuestro know-how y capacidades de ejecución.",
     labelRight:
-      "Exploramos nuevas oportunidades aunque necesitemos desarrollar nuevas capacidades.",
+      "Estamos dispuestos a explorar nuevas oportunidades de negocio aun cuando necesitamos desarrollar nuevas capacidades.",
     baseline: BASELINE_VALUES[1],
   },
   {
     id: 3,
-    title: "Ritmo Competitivo",
+    title: "En la competitividad, ¿cómo marcamos el ritmo?",
     labelLeft:
-      "Canibalizar nuestros propios productos antes de que la competencia lo haga.",
+      "Estamos dispuestos a canibalizar nuestros propios productos antes de que la competencia lo haga. Lanzamos innovaciones que rompen los modelos de negocio tradicionales.",
     labelRight:
-      "Protegemos el portafolio y respondemos solo cuando hay una amenaza real.",
+      "Protegemos nuestro portafolio a toda costa, mejorando procesos internos y respondiendo a los movimientos de los competidores solo cuando representan una amenaza real.",
     baseline: BASELINE_VALUES[2],
   },
   {
     id: 4,
-    title: "Freno a Competidores",
+    title: "¿Cómo frenamos a los competidores?",
     labelLeft:
-      "Infraestructura masiva en cada momento de consumo. Muralla de presencia y volumen.",
+      'Aprovechamos la infraestructura de "muchos años" para estar en cada momento de consumo. Somos una muralla de productos que bloquea la entrada a otros por pura presencia y volumen, sin importar rentabilidad.',
     labelRight:
-      "Nichos de alto valor donde hasta los gigantes internacionales no pueden competir.",
+      'Abandonamos las categorías no rentables para hacernos invencibles en nichos específicos de alto valor o alta lealtad, y donde hasta los "gigantes internacionales" no pueden competir por falta de localismo.',
     baseline: BASELINE_VALUES[3],
   },
   {
     id: 5,
-    title: "Gestión del Portafolio",
+    title: "¿Cómo gestionamos nuestro portafolio?",
     labelLeft:
-      "Precios bajos y procesos ultra-optimizados. Margen pequeño, escala alta.",
+      "Mantenemos precios bajos y procesos ultra-optimizados para romper la barrera de acceso a los consumidores. El margen es pequeño, pero la escala es alta.",
     labelRight:
-      "Calidad premium y precios superiores. Rentabilidad por unidad, sin guerras de precios.",
+      "Elevamos los estándares de calidad, empaque y mensajes para justificar precios más altos. Buscamos rentabilidad por unidad y nos alejamos de \"guerras de precios\".",
     baseline: BASELINE_VALUES[4],
   },
   {
     id: 6,
-    title: "Oferta de Valor",
+    title: "¿A qué se aproxima más nuestra oferta de valor?",
     labelLeft:
-      "Excelencia operativa y logística. El cliente compra porque el producto es bueno y está disponible.",
+      "El enfoque está en la excelencia operativa, la logística y la calidad intrínseca de nuestros productos. El cliente compra porque el producto es bueno y está disponible.",
     labelRight:
-      "Data y conexión emocional. Soluciones de vida. El producto es el vehículo de una relación.",
+      "El enfoque está en la data y la conexión emocional. Ofrecemos soluciones de vida para nuestros consumidores. El producto es solo el vehículo para una relación a largo plazo.",
     baseline: BASELINE_VALUES[5],
   },
   {
     id: 7,
-    title: "Forma de Operar",
+    title: "¿Cómo somos en nuestra forma de operar?",
     labelLeft:
-      "Estructuras por roles, comités y jerarquías claras. Nos acotamos a nuestras capacidades.",
+      "Mantenemos los procesos que nos hicieron líderes: estructuras por roles, comités de aprobación y jerarquías claras para evitar errores. Nos acotamos a nuestras capacidades.",
     labelRight:
-      "Start-ups internas con autonomía para fallar rápido. Aprendizaje y formación continua.",
+      "Nos reestructuramos para funcionar como start-ups internas, con autonomía para fallar rápido y movernos a mayor velocidad. Fomentamos el aprendizaje y capacitamos continuamente a nuestra gente.",
     baseline: BASELINE_VALUES[6],
   },
   {
     id: 8,
-    title: "Excelencia Operacional",
+    title: "¿A qué nos aproximamos más en la forma como logramos la excelencia?",
     labelLeft:
-      "Calidad consistente y respeto por los procesos probados. «Si no está roto, no lo arreglemos».",
+      "Nos enfocamos en la calidad consistente, el respeto por los procesos probados para mantener la excelencia. «Si no está roto, no lo arreglamos».",
     labelRight:
-      "Cuestionamos cada proceso. Eficiencias disruptivas. «Lo que funciona hoy puede mejorarse mañana».",
+      "Cuestionamos sistemáticamente cada proceso. Buscamos eficiencias disruptivas mediante tecnologías y cambios de paradigmas. «Incluso lo que funciona hoy, puede ser arreglado mañana».",
     baseline: BASELINE_VALUES[7],
   },
 ];
