@@ -5,6 +5,7 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import DimensionChart from "@/components/DimensionChart";
 import DistributionChart from "@/components/DistributionChart";
 import { DIMENSIONS } from "@/data/dimensions";
+import { exportVotesToExcel } from "@/lib/export";
 import type { Vote, DimensionAverages, VoteValues } from "@/types";
 
 type DimKey = keyof VoteValues;
@@ -120,7 +121,19 @@ export default function AdminDashboard() {
           </span>{" "}
           participante{averages.count !== 1 ? "s" : ""} han votado
         </p>
-        <div className="ml-auto flex items-center gap-4 text-xs text-slate-400">
+        <div className="ml-auto flex items-center gap-4">
+          <button
+            onClick={() => exportVotesToExcel(votes)}
+            disabled={votes.length === 0}
+            className="flex items-center gap-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg px-3 py-1.5 transition-colors"
+          >
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" className="shrink-0">
+              <path d="M6.5 1v7M3.5 5.5l3 3 3-3M1.5 9.5v1a1 1 0 001 1h8a1 1 0 001-1v-1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            Exportar Excel
+          </button>
+          <div className="h-4 w-px bg-slate-200" />
+          <div className="flex items-center gap-4 text-xs text-slate-400">
           <span className="flex items-center gap-1.5">
             <svg width="10" height="9" viewBox="0 0 10 9">
               <polygon points="5,8.5 0,0 10,0" fill="#f97316" />
@@ -133,6 +146,7 @@ export default function AdminDashboard() {
             </svg>
             Aspiración colectiva
           </span>
+          </div>
         </div>
       </div>
 
